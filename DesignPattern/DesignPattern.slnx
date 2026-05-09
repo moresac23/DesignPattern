@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ConsoleTestDesignPattern/ConsoleTestDesignPattern.csproj" />
+  <Project Path="DesignPattern/DesignPattern.csproj" />
+</Solution>
