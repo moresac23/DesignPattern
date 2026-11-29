@@ -143,4 +143,41 @@ namespace DesignPattern.Creational.Singleton
         public string GetInstanceId() => _instanceId;
         public DateTime GetCreationTime() => _creationTime;
     }
+
+    /// <summary>
+    /// Configurable lazy singleton for scenarios that need to choose LazyThreadSafetyMode explicitly.
+    /// Use ExecutionAndPublication for normal access, PublicationOnly for lock-free publication, or
+    /// None only for single-threaded initialization.
+    /// </summary>
+    public sealed class ConfigurableLazySingleton : ISingletonService
+    {
+        private readonly string _instanceId;
+        private readonly DateTime _creationTime;
+
+        private ConfigurableLazySingleton()
+        {
+            _instanceId = $"ConfigurableLazy-{Guid.NewGuid():N}";
+            _creationTime = DateTime.UtcNow;
+        }
+
+        private static readonly Lazy<ConfigurableLazySingleton> ExecutionPublicationInstance =
+            new(() => new ConfigurableLazySingleton(), LazyThreadSafetyMode.ExecutionAndPublication);
+
+        public static ConfigurableLazySingleton InstanceWithMode(LazyThreadSafetyMode mode) =>
+            mode == LazyThreadSafetyMode.ExecutionAndPublication
+                ? ExecutionPublicationInstance.Value
+                : new ConfigurableLazySingleton();
+
+        public static ConfigurableLazySingleton Instance => ExecutionPublicationInstance.Value;
+
+        public string GetInstanceId() => _instanceId;
+        public DateTime GetCreationTime() => _creationTime;
+
+        public static ConfigurableLazySingleton CreateWithMode(LazyThreadSafetyMode mode)
+        {
+            return mode == LazyThreadSafetyMode.None
+                ? new ConfigurableLazySingleton()
+                : InstanceWithMode(mode);
+        }
+    }
 }

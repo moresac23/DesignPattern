@@ -1,14 +1,35 @@
 using System;
 using System.Collections.Generic;
+using DesignPattern.Behavioral;
 using DesignPattern.Behavioral.Command;
 using DesignPattern.Behavioral.Observer;
+using DesignPattern.Creational;
 using DesignPattern.Creational.AbstractFactory;
 using DesignPattern.Creational.Builder;
 using DesignPattern.Creational.FactoryMethod;
 using DesignPattern.Creational.Prototype;
 using DesignPattern.Creational.Singleton;
+using DesignPattern.SOLID;
+using DesignPattern.Structural;
 using DesignPattern.Structural.Adapter;
+using DesignPattern.Structural.Bridge;
 using DesignPattern.Structural.Proxy;
+using DesignPattern.Behavioral.ChainOfResponsibility;
+using DesignPattern.Behavioral.Interpreter;
+using DesignPattern.Behavioral.Iterator;
+using DesignPattern.Behavioral.Mediator;
+using DesignPattern.Behavioral.Memento;
+using DesignPattern.Behavioral.State;
+using DesignPattern.Behavioral.Strategy;
+using DesignPattern.Behavioral.TemplateMethod;
+using DesignPattern.Behavioral.Visitor;
+using CompositeNamespace = DesignPattern.Structural.Composite;
+using DecoratorNamespace = DesignPattern.Structural.Decorator;
+using FacadeNamespace = DesignPattern.Structural.Facade;
+using FlyweightNamespace = DesignPattern.Structural.Flyweight;
+using BridgeNamespace = DesignPattern.Structural.Bridge;
+
+
 
 namespace ConsoleTestDesignPattern
 {
@@ -45,6 +66,9 @@ namespace ConsoleTestDesignPattern
                         DemonstrerBehavioralPatterns();
                         break;
                     case "4":
+                        DemoSolid();
+                        break;
+                    case "5":
                         Console.WriteLine("\n✓ Thank you for exploring enterprise design patterns!");
                         return;
                     default:
@@ -64,7 +88,8 @@ namespace ConsoleTestDesignPattern
             Console.WriteLine("║ 1. Creational Patterns (Object Creation)                ║");
             Console.WriteLine("║ 2. Structural Patterns (Object Composition)             ║");
             Console.WriteLine("║ 3. Behavioral Patterns (Object Interaction)             ║");
-            Console.WriteLine("║ 4. Exit                                                 ║");
+            Console.WriteLine("║ 4. SOLID Principles                                     ║");
+            Console.WriteLine("║ 5. Exit                                                 ║");
             Console.WriteLine("╚════════════════════════════════════════════════════════╝");
             Console.Write("Select an option: ");
         }
@@ -331,7 +356,7 @@ namespace ConsoleTestDesignPattern
                 Console.WriteLine("\n📌 Document Versioning System:");
                 Console.ResetColor();
 
-                var doc = new Document
+                var doc = new DesignPattern.Creational.Prototype.Document
                 {
                     Title = "Enterprise Architecture Guide",
                     Content = "Chapter 1: Design Patterns",
@@ -340,7 +365,7 @@ namespace ConsoleTestDesignPattern
                 doc.Tags.Add("architecture");
                 doc.Tags.Add("guide");
 
-                var history = new ObjectVersionHistory<Document>(doc, "Initial draft");
+                var history = new ObjectVersionHistory<DesignPattern.Creational.Prototype.Document>(doc, "Initial draft");
                 
                 doc.Content = "Chapter 1: Design Patterns - Comprehensive Overview";
                 history.RecordVersion(doc, "Added comprehensive overview");
@@ -383,8 +408,12 @@ namespace ConsoleTestDesignPattern
                 Console.WriteLine("╠════════════════════════════════════════════════════════╣");
                 Console.WriteLine("║ 1. Adapter Pattern         (Interface Conversion)       ║");
                 Console.WriteLine("║ 2. Proxy Pattern           (Access Control & Caching) ║");
-                Console.WriteLine("║ 3. Other Patterns (Demo)   (Bridge, Composite, etc)   ║");
-                Console.WriteLine("║ 4. Back to Main Menu                                    ║");
+                Console.WriteLine("║ 3. Bridge Pattern          (Abstraction + Renderer)     ║");
+                Console.WriteLine("║ 4. Composite Pattern       (Tree Structure)             ║");
+                Console.WriteLine("║ 5. Decorator Pattern       (Composable Behavior)        ║");
+                Console.WriteLine("║ 6. Facade Pattern          (Subsystem Simplification)   ║");
+                Console.WriteLine("║ 7. Flyweight Pattern       (Shared Intrinsic State)     ║");
+                Console.WriteLine("║ 8. Back to Main Menu                                    ║");
                 Console.WriteLine("╚════════════════════════════════════════════════════════╝");
                 Console.Write("Select a pattern: ");
 
@@ -399,11 +428,21 @@ namespace ConsoleTestDesignPattern
                         DemoProxy();
                         break;
                     case "3":
-                        Console.WriteLine("\n(Structural patterns: Bridge, Composite, Decorator, Facade, Flyweight)");
-                        Console.WriteLine("See source code for full implementations.");
-                        PauseForUser();
+                        DemoBridge();
                         break;
                     case "4":
+                        DemoComposite();
+                        break;
+                    case "5":
+                        DemoDecorator();
+                        break;
+                    case "6":
+                        DemoFacade();
+                        break;
+                    case "7":
+                        DemoFlyweight();
+                        break;
+                    case "8":
                         return;
                     default:
                         Console.WriteLine("Invalid choice.");
@@ -497,6 +536,56 @@ namespace ConsoleTestDesignPattern
             PauseForUser();
         }
 
+        static void DemoBridge()
+        {
+            var circle = new BridgeNamespace.Circle(new BridgeNamespace.VectorRenderer(), 5f);
+            var rectangle = new BridgeNamespace.Rectangle(new BridgeNamespace.RasterRenderer(), 8f, 3f);
+            Console.WriteLine("Bridge: same shapes with independent renderers");
+            circle.Draw();
+            rectangle.Draw();
+            PauseForUser();
+        }
+
+        static void DemoComposite()
+        {
+            var root = new CompositeNamespace.Directory("src");
+            root.Add(new CompositeNamespace.File("Program.cs", 1200));
+            var sub = new CompositeNamespace.Directory("Documentation");
+            sub.Add(new CompositeNamespace.File("README.md", 800));
+            root.Add(sub);
+            root.Display("");
+            Console.WriteLine($"Total size: {root.GetSize()} bytes");
+            PauseForUser();
+        }
+
+        static void DemoDecorator()
+        {
+            DecoratorNamespace.ICoffee coffee = new DecoratorNamespace.SimpleCoffee();
+            coffee = new DecoratorNamespace.MilkDecorator(coffee);
+            coffee = new DecoratorNamespace.CaramelDecorator(coffee);
+            Console.WriteLine($"Decorator: {coffee.GetDescription()} - {coffee.GetCost():C}");
+            PauseForUser();
+        }
+
+        static void DemoFacade()
+        {
+            var computer = new FacadeNamespace.ComputerFacade();
+            Console.WriteLine("Facade: starting the computer through one operation");
+            computer.Start();
+            PauseForUser();
+        }
+
+        static void DemoFlyweight()
+        {
+            var forest = new FlyweightNamespace.Forest();
+            forest.PlantTree(10, 20, "Oak", "Green", "oak.bmp");
+            forest.PlantTree(30, 40, "Oak", "Green", "oak.bmp");
+            forest.PlantTree(50, 60, "Pine", "Dark Green", "pine.bmp");
+            Console.WriteLine("Flyweight: repeated intrinsic tree state is shared");
+            forest.Draw();
+            PauseForUser();
+        }
+
         // ==================== BEHAVIORAL PATTERNS ====================
 
         static void DemonstrerBehavioralPatterns()
@@ -506,10 +595,18 @@ namespace ConsoleTestDesignPattern
                 Console.WriteLine("\n╔════════════════════════════════════════════════════════╗");
                 Console.WriteLine("║          BEHAVIORAL PATTERNS                            ║");
                 Console.WriteLine("╠════════════════════════════════════════════════════════╣");
-                Console.WriteLine("║ 1. Observer Pattern        (Pub-Sub Events)            ║");
-                Console.WriteLine("║ 2. Command Pattern         (Undo/Redo Stack)          ║");
-                Console.WriteLine("║ 3. Other Patterns (Demo)   (Chain, Interpreter, etc)  ║");
-                Console.WriteLine("║ 4. Back to Main Menu                                    ║");
+                Console.WriteLine("║ 1. Observer Pattern        (Pub-Sub Events)             ║");
+                Console.WriteLine("║ 2. Command Pattern         (Undo/Redo Stack)            ║");
+                Console.WriteLine("║ 3. Chain of Responsibility (Pipeline)                   ║");
+                Console.WriteLine("║ 4. Interpreter             (Grammar)                    ║");
+                Console.WriteLine("║ 5. Iterator                (Sequential Traversal)       ║");
+                Console.WriteLine("║ 6. Mediator                (Central Coordination)       ║");
+                Console.WriteLine("║ 7. Memento                 (State Snapshots)            ║");
+                Console.WriteLine("║ 8. State                   (State Machines)             ║");
+                Console.WriteLine("║ 9. Strategy                (Runtime Algorithms)         ║");
+                Console.WriteLine("║10. Template Method         (Algorithm Skeleton)         ║");
+                Console.WriteLine("║11. Visitor                 (Operations by Type)         ║");
+                Console.WriteLine("║12. Back to Main Menu                                    ║");
                 Console.WriteLine("╚════════════════════════════════════════════════════════╝");
                 Console.Write("Select a pattern: ");
 
@@ -524,17 +621,151 @@ namespace ConsoleTestDesignPattern
                         DemoCommand();
                         break;
                     case "3":
-                        Console.WriteLine("\n(Behavioral patterns: Chain of Responsibility, Interpreter, Iterator, etc)");
-                        Console.WriteLine("See source code for full implementations.");
-                        PauseForUser();
+                        DemoChainOfResponsibility();
                         break;
                     case "4":
+                        DemoInterpreter();
+                        break;
+                    case "5":
+                        DemoIterator();
+                        break;
+                    case "6":
+                        DemoMediator();
+                        break;
+                    case "7":
+                        DemoMemento();
+                        break;
+                    case "8":
+                        DemoState();
+                        break;
+                    case "9":
+                        DemoStrategy();
+                        break;
+                    case "10":
+                        DemoTemplateMethod();
+                        break;
+                    case "11":
+                        DemoVisitor();
+                        break;
+                    case "12":
                         return;
                     default:
                         Console.WriteLine("Invalid choice.");
                         break;
                 }
             }
+        }
+
+        static void DemoChainOfResponsibility()
+        {
+            var first = new ConcreteHandlerA();
+            var second = new ConcreteHandlerB();
+            var third = new ConcreteHandlerC();
+            first.SetNext(second);
+            second.SetNext(third);
+            Console.WriteLine("Chain: requests pass until a suitable handler is reached");
+            first.Handle(new Request("Level 1 request", 1));
+            first.Handle(new Request("Level 3 request", 3));
+            first.Handle(new Request("Level 5 request", 5));
+            PauseForUser();
+        }
+
+        static void DemoInterpreter()
+        {
+            var context = new DesignPattern.Behavioral.Interpreter.Context();
+            context.Variables["a"] = 10;
+            context.Variables["b"] = 4;
+            IExpression expression = new AddExpression(
+                new VariableExpression("a"),
+                new MultiplyExpression(new NumberExpression(2), new VariableExpression("b")));
+            Console.WriteLine($"Interpreter: a + (2 * b) = {expression.Interpret(context)}");
+            PauseForUser();
+        }
+
+        static void DemoIterator()
+        {
+            var collection = new ConcreteCollection<string>();
+            collection.Add("Invoice");
+            collection.Add("Payment");
+            collection.Add("Receipt");
+            var iterator = collection.CreateIterator();
+            Console.WriteLine("Iterator: sequential traversal");
+            while (iterator.HasNext())
+                Console.WriteLine($" - {iterator.Next()}");
+            PauseForUser();
+        }
+
+        static void DemoMediator()
+        {
+            var room = new ChatRoom();
+            var alice = new User("Alice");
+            var bob = new User("Bob");
+            room.RegisterUser(alice);
+            room.RegisterUser(bob);
+            Console.WriteLine("Mediator: Alice sends through the chat room");
+            alice.Send("The order is ready for review.");
+            PauseForUser();
+        }
+
+        static void DemoMemento()
+        {
+            var editor = new TextEditor();
+            var history = new TextEditorHistory(editor);
+            editor.Type("Design ");
+            history.SaveState();
+            editor.Type("Patterns");
+            Console.WriteLine($"Current text: {editor.Content}");
+            history.Undo();
+            Console.WriteLine($"After undo: {editor.Content}");
+            history.Redo();
+            Console.WriteLine($"After redo: {editor.Content}");
+            PauseForUser();
+        }
+
+        static void DemoState()
+        {
+            var light = new TrafficLight();
+            Console.WriteLine("State: traffic-light transitions");
+            light.Display();
+            light.ChangeToNext();
+            light.Display();
+            light.ChangeToNext();
+            light.Display();
+            PauseForUser();
+        }
+
+        static void DemoStrategy()
+        {
+            IPaymentStrategy payment = new CreditCardPayment("**** 4242", "A. Customer");
+            payment.Pay(125m);
+            payment = new PayPalPayment("customer@example.com");
+            payment.Pay(125m);
+            payment = new CryptoCurrencyPayment("0x-WALLET-123");
+            payment.Pay(125m);
+            PauseForUser();
+        }
+
+        static void DemoTemplateMethod()
+        {
+            Algorithm algorithmA = new ConcreteAlgorithmA();
+            Algorithm algorithmB = new ConcreteAlgorithmB();
+            Console.WriteLine("Template Method: two implementations share the fixed algorithm sequence");
+            algorithmA.TemplateMethod();
+            algorithmB.TemplateMethod();
+            PauseForUser();
+        }
+
+        static void DemoVisitor()
+        {
+            var document = new DesignPattern.Behavioral.Visitor.Document();
+            document.AddElement(new Paragraph("Visitor design pattern"));
+            document.AddElement(new Image("diagram.png"));
+            document.AddElement(new Table(2, 3));
+            Console.WriteLine("Visitor: HTML export");
+            document.Export(new HTMLExportVisitor());
+            Console.WriteLine("Visitor: PDF export");
+            document.Export(new PDFExportVisitor());
+            PauseForUser();
         }
 
         static void DemoObserver()
@@ -629,6 +860,71 @@ namespace ConsoleTestDesignPattern
             }
 
             PauseForUser();
+        }
+
+        static void DemoSolid()
+        {
+            while (true)
+            {
+                Console.WriteLine("\n╔════════════════════════════════════════════════════════╗");
+                Console.WriteLine("║ SOLID PRINCIPLES - Select a Principle                   ║");
+                Console.WriteLine("╠════════════════════════════════════════════════════════╣");
+                Console.WriteLine("║ 1. SRP - Separate Responsibilities                      ║");
+                Console.WriteLine("║ 2. OCP  - Add Behavior by Extension                     ║");
+                Console.WriteLine("║ 3. LSP  - Substitution-safe Inheritance                 ║");
+                Console.WriteLine("║ 4. ISP  - Role-focused Interfaces                       ║");
+                Console.WriteLine("║ 5. DIP  - Depend on Abstractions                        ║");
+                Console.WriteLine("║ 6. Back to Main Menu                                    ║");
+                Console.WriteLine("╚════════════════════════════════════════════════════════╝");
+                Console.Write("Select a principle: ");
+
+                switch (Console.ReadLine())
+                {
+                    case "1":
+                        var invoice = new Invoice { Number = "INV-1001", Amount = 1250m };
+                        Console.WriteLine(new InvoiceFormatter().Format(invoice));
+                        Console.WriteLine($"Calculated total: {new InvoiceCalculator().CalculateTotal(new[] { invoice }):C}");
+                        new InvoiceRepository().Save(invoice);
+                        PauseForUser();
+                        break;
+                    case "2":
+                        var discount = new DiscountCalculator();
+                        Console.WriteLine($"Regular: {discount.Calculate(100m, new RegularDiscount()):C}");
+                        Console.WriteLine($"Premium: {discount.Calculate(100m, new PremiumDiscount()):C}");
+                        Console.WriteLine($"Seasonal: {discount.Calculate(100m, new SeasonalDiscount()):C}");
+                        PauseForUser();
+                        break;
+                    case "3":
+                        Bird flying = new FlyingBird();
+                        Bird walking = new WalkingBird();
+                        flying.Move();
+                        walking.Move();
+                        PauseForUser();
+                        break;
+                    case "4":
+                        IWorkable employee = new DesignPattern.SOLID.Employee();
+                        IWorkable robot = new Robot();
+                        employee.Work();
+                        robot.Work();
+                        PauseForUser();
+                        break;
+                    case "5":
+                        IMessageSender sender = new ConsoleMessageSender();
+                        new NotificationService(sender).NotifyAsync("customer@example.com", "SOLID DIP demo").GetAwaiter().GetResult();
+                        PauseForUser();
+                        break;
+                    case "6":
+                        return;
+                    default:
+                        Console.WriteLine("Invalid choice.");
+                        break;
+                }
+            }
+        }
+
+        private sealed class PooledValue : IResettable
+        {
+            public void Reset() { }
         }
 
         // ==================== UTILITY METHODS ====================
