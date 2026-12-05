@@ -1,5 +1,7 @@
 # Enterprise Design Patterns - Quick Reference Guide
 
+> **Historical archive notice:** This report is retained for reference. Use the [canonical documentation hub](../README.md).
+
 ## 🎯 Pattern Selection Matrix
 
 Use this matrix to quickly select the right pattern for your architectural needs:

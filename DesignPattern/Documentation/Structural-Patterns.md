@@ -1,6 +1,19 @@
 # Structural Patterns
 
-Structural patterns explain how classes and objects can be combined into larger structures without exposing unnecessary complexity.
+[Creational Patterns](Creational-Patterns.md) · [Documentation Hub](README.md) · [Behavioral Patterns](Behavioral-Patterns.md)
+
+## On this page
+
+- [Adapter](#adapter)
+- [Bridge](#bridge)
+- [Composite](#composite)
+- [Decorator](#decorator)
+- [Facade](#facade)
+- [Flyweight](#flyweight)
+- [Proxy](#proxy)
+- [Beginner selection guide](#beginner-selection-guide)
+
+---
 
 ## Adapter
 

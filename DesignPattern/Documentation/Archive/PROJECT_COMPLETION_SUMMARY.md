@@ -1,5 +1,7 @@
 # 🎯 DESIGN PATTERNS MODERNIZATION - FINAL SUMMARY
 
+> **Historical archive notice:** This report summarizes earlier completion status. Use the [canonical documentation hub](../README.md).
+
 ## ✅ PROJECT COMPLETION STATUS
 
 **Status**: **100% COMPLETE** ✅  

@@ -67,3 +67,24 @@ Documentation/
 ├── Creational-Patterns.md
 ├── Structural-Patterns.md
 └── Behavioral-Patterns.md
+```
+
+## Documentation map
+
+| Guide | Focus |
+|---|---|
+| [Getting Started](Getting-Started.md) | Prerequisites, running the solution, and a study method |
+| [SOLID Principles](SOLID-Principles.md) | Five maintainability principles |
+| [Creational Patterns](Creational-Patterns.md) | Singleton, Factory Method, Abstract Factory, Builder, and Prototype |
+| [Structural Patterns](Structural-Patterns.md) | Adapter through Proxy |
+| [Behavioral Patterns](Behavioral-Patterns.md) | Chain of Responsibility through Visitor |
+
+## Quick navigation
+
+- [Repository overview](../../README.md)
+- [Getting Started](Getting-Started.md)
+- [SOLID Principles](SOLID-Principles.md)
+- [Creational Patterns](Creational-Patterns.md)
+- [Structural Patterns](Structural-Patterns.md)
+- [Behavioral Patterns](Behavioral-Patterns.md)
+- [Historical archive](Archive/README.md)

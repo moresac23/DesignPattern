@@ -1,5 +1,7 @@
 # Enterprise-Grade Design Patterns Modernization Guide
 
+> **Historical archive notice:** This report records earlier modernization work. Use the [canonical documentation hub](../README.md).
+
 ## Overview
 This document outlines the modernization strategy applied to all 23 Gang of Four (GoF) design patterns, transforming them from basic educational examples to production-ready enterprise implementations.
 

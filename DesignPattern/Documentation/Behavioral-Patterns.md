@@ -1,6 +1,23 @@
 # Behavioral Patterns
 
-Behavioral patterns explain how objects communicate, delegate work, preserve state, and coordinate responsibilities.
+[Structural Patterns](Structural-Patterns.md) · [Documentation Hub](README.md)
+
+## On this page
+
+- [Chain of Responsibility](#chain-of-responsibility)
+- [Command](#command)
+- [Interpreter](#interpreter)
+- [Iterator](#iterator)
+- [Mediator](#mediator)
+- [Memento](#memento)
+- [Observer](#observer)
+- [State](#state)
+- [Strategy](#strategy)
+- [Template Method](#template-method)
+- [Visitor](#visitor)
+- [Beginner selection guide](#beginner-selection-guide)
+
+---
 
 ## Chain of Responsibility
 

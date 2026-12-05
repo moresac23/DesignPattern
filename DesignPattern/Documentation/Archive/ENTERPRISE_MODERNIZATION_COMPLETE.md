@@ -1,5 +1,7 @@
 # Enterprise-Grade Design Patterns: Complete Modernization Summary
 
+> **Historical archive notice:** This report summarizes earlier enterprise modernization work. Use the [canonical documentation hub](../README.md).
+
 ## Executive Summary
 
 Your design patterns project has been **successfully upgraded to enterprise-grade standards** targeting System Architects and Solution Architects. All implementations now include:

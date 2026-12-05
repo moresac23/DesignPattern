@@ -1,5 +1,16 @@
 # Getting Started
 
+[Documentation Hub](README.md) · [SOLID Principles](SOLID-Principles.md)
+
+## On this page
+
+- [Prerequisites](#prerequisites)
+- [Run the solution](#run-the-solution)
+- [A beginner's mental model](#a-beginners-mental-model)
+- [How to study an example](#how-to-study-an-example)
+- [When to use a pattern](#when-to-use-a-pattern)
+- [SOLID first](#solid-first)
+
 ## Prerequisites
 
 - Visual Studio 2026 or a compatible modern .NET IDE
@@ -74,3 +85,7 @@ Do not introduce a pattern only because it sounds important.
 ## SOLID first
 
 Before learning patterns, understand [SOLID Principles](SOLID-Principles.md). SOLID helps prevent patterns from becoming complicated abstractions that do not solve real problems.
+
+---
+
+[Documentation hub](README.md) · [Next: SOLID Principles](SOLID-Principles.md)

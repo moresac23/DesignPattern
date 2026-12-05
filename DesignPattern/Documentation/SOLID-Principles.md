@@ -1,8 +1,17 @@
 # SOLID Principles
 
-SOLID is a set of design guidelines that helps code remain understandable, extensible, and testable.
+[Getting Started](Getting-Started.md) · [Documentation Hub](README.md) · [Creational Patterns](Creational-Patterns.md)
 
-Source: `DesignPattern/SOLID/SOLIDPrinciples.cs`
+## On this page
+
+- [Single Responsibility](#1-single-responsibility-principle-srp)
+- [Open/Closed](#2-openclosed-principle-ocp)
+- [Liskov Substitution](#3-liskov-substitution-principle-lsp)
+- [Interface Segmentation](#4-interface-segmentation-principle-isp)
+- [Dependency Inversion](#5-dependency-inversion-principle-dip)
+- [SOLID review checklist](#solid-review-checklist)
+
+---
 
 ## 1. Single Responsibility Principle (SRP)
 
