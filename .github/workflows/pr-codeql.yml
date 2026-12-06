@@ -1,0 +1,30 @@
+name: CodeQL Security Analysis
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v3
+        with:
+          languages: csharp
+
+      - name: Build for analysis
+        run: dotnet build DesignPattern/DesignPattern.slnx --configuration Release
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@v3

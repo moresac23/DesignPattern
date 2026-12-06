@@ -1,0 +1,6 @@
+# Require explicit human review for all repository changes.
+* @moresac23
+
+# Changes with elevated execution or policy impact require the repository owner.
+/.github/ @moresac23
+/DesignPattern/ @moresac23

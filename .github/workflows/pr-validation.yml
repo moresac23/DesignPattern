@@ -1,0 +1,36 @@
+name: PR Validation
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch: # allows manual runs, but still gated below
+
+permissions:
+  contents: read
+
+jobs:
+  validate-pr:
+    # Defensive gating: only run if this is actually a PR context
+    if: github.event_name == 'pull_request'
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore
+        run: dotnet restore DesignPattern/DesignPattern.slnx
+
+      - name: Build
+        run: dotnet build DesignPattern/DesignPattern.slnx --no-restore --configuration Release
+
+      - name: Test
+        run: dotnet test DesignPattern/DesignPattern.slnx --no-build --configuration Release
+
+      - name: Comment on PR
+        run: echo "Validation complete"

@@ -1,0 +1,44 @@
+name: Deployment Gate
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Deployment environment
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+      confirmation:
+        description: Type DEPLOY to confirm
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  confirm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require explicit confirmation
+        run: |
+          if [ "${{ inputs.confirmation }}" != "DEPLOY" ]; then
+            echo "Deployment blocked: confirmation must equal DEPLOY."
+            exit 1
+          fi
+
+  deploy:
+    needs: confirm
+    runs-on: ubuntu-latest
+    environment:
+      name: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Human-approved deployment placeholder
+        run: |
+          echo "Approved deployment to ${{ inputs.environment }}"
+          echo "Replace this placeholder with the repository's real deployment command."
+          echo "Required evidence: PR number, approved environment, commit SHA, and rollback plan."
